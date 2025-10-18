@@ -1,0 +1,52 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+            {{ __('Danh sách Tập Phim') }}
+        </h2>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900 dark:text-gray-100">
+                    <div class="mb-3">
+                        <a href="{{ route('episode.create') }}" class="btn btn-primary">Thêm tập phim</a>
+                    </div>
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr class="text-center">
+                                <th>#</th>
+                                <th>Movie_ID</th>
+                                <th>Episode</th>
+                                <th>Link_Phim</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($episodes as $item)
+                                <tr class="text-center">
+                                    <th scope="row">{{ $item->id }}</th>
+                                    <td>{{ $item->movie->title }} - {{ $item->movie_id }}</td>
+                                    <td>{{ $item->episode }}</td>
+                                    <td>{!! $item->link_phim !!}</td>
+
+                                    <td class="d-flex justify-content-center">
+                                        {!! Form::open([
+                                            'route' => ['episode.destroy', $item->id],
+                                            'method' => 'DELETE',
+                                            'onsubmit' => 'return confirm("Bạn có chắc muốn xóa tập phim này !")',
+                                        ]) !!}
+                                        {!! Form::submit('Xóa', ['class' => 'btn btn-danger']) !!}
+                                        {!! Form::close() !!}
+                                        <a href="{{ route('episode.edit', $item->id) }}" class="btn btn-warning"
+                                            style="margin-left:5px ">Sửa</a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
